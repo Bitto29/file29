@@ -118,7 +118,7 @@ iframe{height:calc(100dvh - 69px);min-height:220px}
 <button class="icon-btn" id="pin-clip" aria-label="Pin a PDF clip" title="Desktop: capture this tab. Phone: choose a screenshot to crop"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M8 8h8v8H8z"/></svg></button>
 <button class="icon-btn" id="fullscreen" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg></button>
 </div>
-<div id="viewer-stage"><div id="viewer-zoom-wrap"><iframe id="viewer" title="Document" allowfullscreen></iframe></div></div>
+<div id="viewer-stage"><div id="viewer-zoom-wrap"><iframe id="viewer" title="উদ্ভাস এইচএসসি বোটানি প্রশ্নব্যাংক ২০২৭.pdf" width="100%" height="600" frameborder="0" allowfullscreen></iframe></div></div>
 <div id="zoom-controls" aria-label="Viewer zoom controls"><button id="zoom-out" type="button" aria-label="Zoom out" title="Zoom out">−</button><button id="zoom-reset" type="button" aria-label="Reset zoom to 100 percent" title="Back to 100%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5"/></svg></button><span id="zoom-level">100%</span><button id="zoom-in" type="button" aria-label="Zoom in" title="Zoom in">+</button></div>
 <div id="clip-overlay" aria-label="Drag to capture a PDF area"><div id="clip-selection"></div></div>
 <div id="clip-help">Drag over the question or answer to pin it · Press Esc to cancel</div>
@@ -161,6 +161,10 @@ var clipData=null,clipZoom=1,clipPanX=0,clipPanY=0,clipPdfUrl=null;
 if(!doc){$("title").textContent="Document not found";$("viewer").hidden=true;$("page").disabled=true;$("go").disabled=true;$("pin-clip").disabled=true;return}
 document.title=doc.title+" · File29";
 $("title").textContent=doc.title;
+$("viewer").title=doc.title;
+$("viewer").setAttribute("width","100%");
+$("viewer").setAttribute("height","600");
+$("viewer").setAttribute("frameborder","0");
 var ratio=Number(doc.aspectRatio)||0.707;
 if(!Number.isFinite(ratio)||ratio<0.35||ratio>2.5)ratio=0.707;
 document.documentElement.style.setProperty("--page-ratio",String(Math.min(ratio*1.2,1.05)));
