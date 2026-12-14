@@ -322,4 +322,17 @@ window.LITEFILE_DOCS = [
     embedUrl: "https://www.scribd.com/embeds/1104956880/content?start_page=1&view_mode=scroll&access_key=key-6MbkBETNOJgKZCgCmjtb",
     sourceUrl: "https://www.scribd.com/document/1104956880/"
   }
+
+  {
+    id: "higher-math-1st-paper-solution",
+    title: "H. M. 1st Paper solution",
+    description: "Higher Mathematics 1st Paper solution",
+    directUrl: "https://drive.google.com/file/d/1xZSA3bWBC8EJMPdkx_vdXN5VKf8YZQ37/view"
+  },
+  {
+    id: "higher-math-2nd-paper-solution",
+    title: "H. M. 2nd Paper solution",
+    description: "Higher Mathematics 2nd Paper solution",
+    directUrl: "https://drive.google.com/file/d/1H5b4KhdNZOtElZjtyEj4cJMuaQRUi7Cb/view"
+  },
 ];
