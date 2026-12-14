@@ -321,8 +321,7 @@ window.LITEFILE_DOCS = [
     description: "বোটানি",
     embedUrl: "https://www.scribd.com/embeds/1104956880/content?start_page=1&view_mode=scroll&access_key=key-6MbkBETNOJgKZCgCmjtb",
     sourceUrl: "https://www.scribd.com/document/1104956880/"
-  }
-
+  },
   {
     id: "higher-math-1st-paper-solution",
     title: "H. M. 1st Paper solution",
