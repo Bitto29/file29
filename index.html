@@ -166,10 +166,15 @@ function render(){
     return;
   }
   standalone.sort(function(a,b){
-    var priority="oneshot-biology-notebook-hamim-bhai";
-    if(a.id===priority)return -1;
-    if(b.id===priority)return 1;
-    return 0;
+    var priority={
+      "oneshot-biology-notebook-hamim-bhai":0,
+      "karmamukhi-rosayon-notes-dark":1,
+      "higher-math-1st-paper-solution":2,
+      "higher-math-2nd-paper-solution":3
+    };
+    var aRank=Object.prototype.hasOwnProperty.call(priority,a.id)?priority[a.id]:99;
+    var bRank=Object.prototype.hasOwnProperty.call(priority,b.id)?priority[b.id]:99;
+    return aRank-bRank;
   });
   if(names.length){
     out+='<h2 class="label">Folders</h2><div class="grid">'+names.map(function(name){
