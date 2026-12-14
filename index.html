@@ -130,7 +130,9 @@ function docRow(d,opts){
   var tools=opts.driveTools&&d.drivePreviewUrl
     ?'<div class="tools"><a href="'+esc(d.drivePreviewUrl)+'" target="_blank" rel="noopener">Google Drive Preview ↗</a><button type="button" data-password="'+esc(d.password||"")+'">Copy password</button></div>'
     :'';
-  return '<div class="row"><span class="ico">'+ICON_FILE+'</span><div class="item-main"><a class="open" href="reader.html?id='+encodeURIComponent(d.id)+'"><div class="item-title">'+esc(d.title)+'</div>'+sub+'</a>'+tools+'</div><button class="share" type="button" data-share="'+esc(d.id)+'" aria-label="Share" title="Share">'+ICON_SHARE+'</button></div>';
+  var openLink=d.directUrl?esc(d.directUrl):'reader.html?id='+encodeURIComponent(d.id);
+  var target=d.directUrl?' target="_blank" rel="noopener"':'';
+  return '<div class="row"><span class="ico">'+ICON_FILE+'</span><div class="item-main"><a class="open" href="'+openLink+'"'+target+'><div class="item-title">'+esc(d.title)+'</div>'+sub+'</a>'+tools+'</div><button class="share" type="button" data-share="'+esc(d.id)+'" aria-label="Share" title="Share">'+ICON_SHARE+'</button></div>';
 }
 function render(){
   var q=norm(state.q.trim()),out="";
