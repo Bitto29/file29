@@ -172,6 +172,13 @@ window.LITEFILE_DOCS = [
     embedUrl: "https://www.scribd.com/embeds/1105473291/content?start_page=1&view_mode=scroll&access_key=key-1KJHgJyJkMtRuxFadSPg",
     sourceUrl: "https://www.scribd.com/document/1105473291/OneShot-Biology-Notebook-by-Hamim-Bhai-pdf#from_embed"
   },
+  {
+    id: "biology-notes-full-book",
+    title: "Biology Notes Full Book.pdf",
+    description: "Biology Notes Full Book",
+    embedUrl: "https://www.scribd.com/embeds/697248583/content?start_page=1&view_mode=scroll&access_key=key-LPEeiPhARPClVO68Bu8J",
+    sourceUrl: "https://www.scribd.com/document/697248583/Biology-Notes-Full-Book#from_embed"
+  },
 
   {
     id: "vector-physics-bhai",
