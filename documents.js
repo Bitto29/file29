@@ -190,8 +190,8 @@ window.LITEFILE_DOCS = [
 
   {
     id: "physics-pro-mcq-1",
-    title: "Physics Pro McQ (1).pdf",
-    description: "Physics MCQ",
+    title: "Physics Mcq Pro",
+    description: "By yeasin vaiya",
     embedUrl: "https://www.scribd.com/embeds/867639484/content?start_page=1&view_mode=scroll&access_key=key-BPJTRTYSAzt7b7L3HlWA",
     sourceUrl: "https://www.scribd.com/document/867639484/Physics-Pro-McQ-1#from_embed"
   },
