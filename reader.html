@@ -41,6 +41,10 @@ body.theater-mode #theater:hover,body.theater-mode #theater:focus-visible,body.t
 body.theater-mode .pagebar{display:none}
 body.theater-mode #viewer-stage{width:100%;height:100dvh;min-height:100dvh;align-items:stretch;justify-content:center;background:var(--bg)}
 body.theater-mode #viewer{width:100%;height:100%;min-height:0;flex:1 1 auto;background:#fff}
+/* True fullscreen: expand the reader to the entire display while keeping the PDF column centered. */
+#viewer-stage:fullscreen,#viewer-stage:-webkit-full-screen{display:flex;width:100vw;height:100vh;min-height:100vh;align-items:stretch;justify-content:center;overflow:hidden;background:var(--bg)}
+#viewer-stage:fullscreen #viewer-zoom-wrap,#viewer-stage:-webkit-full-screen #viewer-zoom-wrap{flex:0 0 auto;height:100%;margin:0 auto}
+#viewer-stage:fullscreen #viewer,#viewer-stage:-webkit-full-screen #viewer{height:100%;min-height:0;background:#fff}
 
 /* Pin Clip selection layer */
 #clip-overlay{display:none;position:fixed;z-index:1000;background:rgba(0,0,0,.02);touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
@@ -172,7 +176,9 @@ document.documentElement.style.setProperty("--page-ratio",String(Math.min(ratio*
 var viewerZoom=1;
 function applyViewerZoom(){
  var stage=$("viewer-stage"),wrap=$("viewer-zoom-wrap"),frame=$("viewer");
+ var isFullscreen=document.fullscreenElement===stage||document.webkitFullscreenElement===stage;
  var width=stage.clientWidth,height=stage.clientHeight;
+ if(isFullscreen)width=Math.min(width,1100);
  var scaledWidth=Math.max(1,Math.round(width*viewerZoom));
  /* Restore the earlier width-based iframe resizing behavior. */
  frame.style.width=scaledWidth+"px";
@@ -208,7 +214,16 @@ $("share").addEventListener("click",share);
 function setTheater(enabled){document.body.classList.toggle("theater-mode",enabled);$("theater").setAttribute("aria-label",enabled?"Exit theater mode":"Theater mode");$("theater").title=enabled?"Exit theater mode":"Theater mode";requestAnimationFrame(applyViewerZoom);}
 $("theater").addEventListener("click",function(){setTheater(!document.body.classList.contains("theater-mode"));});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(selecting)cancelClipSelection();else if(document.body.classList.contains("theater-mode"))setTheater(false);}});
-$("fullscreen").addEventListener("click",function(){setTheater(!document.body.classList.contains("theater-mode"));});
+$("fullscreen").addEventListener("click",function(){
+ var stage=$("viewer-stage"),fn=stage.requestFullscreen||stage.webkitRequestFullscreen;
+ if(document.fullscreenElement===stage||document.webkitFullscreenElement===stage){var exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)exit.call(document);return;}
+ if(!fn){alert("Fullscreen is not supported by this browser.");return;}
+ setTheater(true);
+ var result=fn.call(stage);
+ if(result&&result.catch)result.catch(function(){setTheater(false);alert("Could not enter fullscreen mode.");});
+});
+document.addEventListener("fullscreenchange",function(){if(document.fullscreenElement!==$("viewer-stage"))setTheater(false);});
+document.addEventListener("webkitfullscreenchange",function(){if(document.webkitFullscreenElement!==$("viewer-stage"))setTheater(false);});
 $("go").addEventListener("click",function(){loadPage($("page").value)});
 $("page").addEventListener("keydown",function(e){if(e.key==="Enter")loadPage(this.value)});
 
