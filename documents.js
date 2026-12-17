@@ -188,6 +188,14 @@ window.LITEFILE_DOCS = [
     sourceUrl: "https://www.scribd.com/document/1105861551/Vector-Physics-Bhai-pdf#from_embed"
   },
 
+  {
+    id: "physics-pro-mcq-1",
+    title: "Physics Pro McQ (1).pdf",
+    description: "Physics MCQ",
+    embedUrl: "https://www.scribd.com/embeds/867639484/content?start_page=1&view_mode=scroll&access_key=key-BPJTRTYSAzt7b7L3HlWA",
+    sourceUrl: "https://www.scribd.com/document/867639484/Physics-Pro-McQ-1#from_embed"
+  },
+
   // ভার্সিটি ক প্রিপারেশন বুক ২০২৫-২৬
   {
     id: "varsity-ka-physics-1st-2025-26",
