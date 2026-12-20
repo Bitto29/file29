@@ -1,6 +1,8 @@
-# LiteFile
+# File 29
 
 A lightweight, dark-mode document library for your Scribd embeds. It is plain HTML, CSS, and JavaScript. There is no framework, database, login, build step, or external font dependency.
+
+Live site: https://bitto29.github.io/file29/
 
 ## Add a document
 
@@ -20,6 +22,6 @@ Open repository Settings → Pages. Choose Deploy from a branch, select main and
 
 ## Performance and limitations
 
-The library has no heavy dependencies and loads only the selected document's iframe. Scribd still hosts and serves the actual viewer and PDF pages, so LiteFile cannot fix slow Scribd servers or inaccessible documents. Use Open on Scribd as a fallback.
+The library has no heavy dependencies and loads only the selected document's iframe. Scribd still hosts and serves the actual viewer and PDF pages, so File 29 cannot fix slow Scribd servers or inaccessible documents. Use Open on Scribd as a fallback.
 
 Favourites are saved locally in the current browser/device. The document list itself lives in documents.js and is shared by visitors.
