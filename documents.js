@@ -174,10 +174,10 @@ window.LITEFILE_DOCS = [
   },
   {
     id: "biology-notes-full-book",
-    title: "Biology Notes Full Book.pdf",
-    description: "Biology Notes Full Book",
-    embedUrl: "https://www.scribd.com/embeds/697248583/content?start_page=1&view_mode=scroll&access_key=key-LPEeiPhARPClVO68Bu8J",
-    sourceUrl: "https://www.scribd.com/document/697248583/Biology-Notes-Full-Book#from_embed"
+    title: "QNA Biology Notes_2026.pdf",
+    description: "QNA Biology Notes 2026",
+    embedUrl: "https://www.scribd.com/embeds/1109051227/content?start_page=1&view_mode=scroll&access_key=key-upQXjs4b916AqiqfEeSh",
+    sourceUrl: "https://www.scribd.com/document/1109051227/QNA-Biology-Notes-2026-pdf#from_embed"
   },
 
   {
