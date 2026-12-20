@@ -167,8 +167,8 @@ window.LITEFILE_DOCS = [
 
   {
     id: "oneshot-biology-notebook-hamim-bhai",
-    title: "OneShot Biology Notebook by Hamim Bhai.pdf",
-    description: "Biology notebook by Hamim Bhai",
+    title: "OneShot Biology Notebook",
+    description: "By Abrar Hamim",
     embedUrl: "https://www.scribd.com/embeds/1105473291/content?start_page=1&view_mode=scroll&access_key=key-1KJHgJyJkMtRuxFadSPg",
     sourceUrl: "https://www.scribd.com/document/1105473291/OneShot-Biology-Notebook-by-Hamim-Bhai-pdf#from_embed"
   },
@@ -181,8 +181,8 @@ window.LITEFILE_DOCS = [
 
   {
     id: "vector-physics-bhai",
-    title: "Vector Physics Bhai.pdf",
-    description: "Vector Physics",
+    title: "Vector Physics Bhai Notes",
+    description: "By Hussain vai",
     embedUrl: "https://www.scribd.com/embeds/1105861551/content?start_page=1&view_mode=scroll&access_key=key-ZZ8wVjEdPsoMaWrNtmTg",
     sourceUrl: "https://www.scribd.com/document/1105861551/Vector-Physics-Bhai-pdf#from_embed"
   },
