@@ -176,8 +176,7 @@ window.LITEFILE_DOCS = [
     id: "biology-notes-full-book",
     title: "QNA Biology Notes_2026.pdf",
     description: "By Anas Ferdous, Halkenstein",
-    embedUrl: "https://www.scribd.com/embeds/1109051227/content?start_page=1&view_mode=scroll&access_key=key-upQXjs4b916AqiqfEeSh",
-    sourceUrl: "https://www.scribd.com/document/1109051227/QNA-Biology-Notes-2026-pdf#from_embed"
+    directUrl: "https://drive.google.com/file/d/1o92vpPdQAZO78BIpBjwGqOPPulMgQkka/view?usp=drivesdk"
   },
 
   {
