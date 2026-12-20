@@ -126,13 +126,14 @@ function folderNames(){
 }
 function docRow(d,opts){
   opts=opts||{};
+  var number=opts.number?'<span class="item-number">'+String(opts.number).padStart(2,"0")+'.</span> ':'';
   var sub=opts.showFolder&&d.folder?'<div class="where">'+esc(d.folder)+'</div>':(d.description?'<div class="item-sub">'+esc(d.description)+'</div>':'');
   var tools=opts.driveTools&&d.drivePreviewUrl
     ?'<div class="tools"><a href="'+esc(d.drivePreviewUrl)+'" target="_blank" rel="noopener">Google Drive Preview ↗</a><button type="button" data-password="'+esc(d.password||"")+'">Copy password</button></div>'
     :'';
   var openLink=d.directUrl?esc(d.directUrl):'reader.html?id='+encodeURIComponent(d.id);
   var target=d.directUrl?' target="_blank" rel="noopener"':'';
-  return '<div class="row"><span class="ico">'+ICON_FILE+'</span><div class="item-main"><a class="open" href="'+openLink+'"'+target+'><div class="item-title">'+esc(d.title)+'</div>'+sub+'</a>'+tools+'</div><button class="share" type="button" data-share="'+esc(d.id)+'" aria-label="Share" title="Share">'+ICON_SHARE+'</button></div>';
+  return '<div class="row"><span class="ico">'+ICON_FILE+'</span><div class="item-main"><a class="open" href="'+openLink+'"'+target+'><div class="item-title">'+number+esc(d.title)+'</div>'+sub+'</a>'+tools+'</div><button class="share" type="button" data-share="'+esc(d.id)+'" aria-label="Share" title="Share">'+ICON_SHARE+'</button></div>';
 }
 function render(){
   var q=norm(state.q.trim()),out="";
@@ -147,7 +148,7 @@ function render(){
     $("q").placeholder="Search in this folder";
     document.title=name+" · File29";
     $("items").innerHTML=entries.length
-      ?'<div class="list">'+entries.map(function(d){return docRow(d,{driveTools:name===DRIVE_FOLDER})}).join("")+'</div>'
+      ?'<div class="list">'+entries.map(function(d,i){return docRow(d,{driveTools:name===DRIVE_FOLDER,number:i+1})}).join("")+'</div>'
       :'<div class="empty">'+(all.length?'No match for "'+esc(state.q)+'".':'No documents in this folder yet.')+'</div>';
     return;
   }
@@ -161,7 +162,7 @@ function render(){
   if(q){
     var found=docs.filter(function(d){return matches(d,q)});
     $("items").innerHTML=found.length
-      ?'<h2 class="label">'+plural(found.length,"result")+'</h2><div class="list">'+found.map(function(d){return docRow(d,{showFolder:true})}).join("")+'</div>'
+      ?'<h2 class="label">'+plural(found.length,"result")+'</h2><div class="list">'+found.map(function(d,i){return docRow(d,{showFolder:true,number:i+1})}).join("")+'</div>'
       :'<div class="empty">No match for "'+esc(state.q)+'".</div>';
     return;
   }
@@ -183,7 +184,7 @@ function render(){
     }).join("")+'</div>';
   }
   if(standalone.length){
-    out+=(names.length?'<div class="gap"></div>':'')+'<h2 class="label">Books</h2><div class="list">'+standalone.map(function(d){return docRow(d)}).join("")+'</div>';
+    out+=(names.length?'<div class="gap"></div>':'')+'<h2 class="label">Books</h2><div class="list">'+standalone.map(function(d,i){return docRow(d,{number:i+1})}).join("")+'</div>';
   }
   if(!out)out='<div class="empty">No documents yet. Add some in documents.js.</div>';
   $("items").innerHTML=out;
