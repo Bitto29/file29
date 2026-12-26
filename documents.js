@@ -334,4 +334,13 @@ window.LITEFILE_DOCS = [
     description: "Higher Mathematics 2nd Paper solution",
     directUrl: "https://drive.google.com/file/d/1H5b4KhdNZOtElZjtyEj4cJMuaQRUi7Cb/view"
   },
+
+  {
+    id: "higher-mathematics-1st-paper-aksharpatra-2026",
+    title: "Higher Mathematics 1st Paper | Aksharpatra 2026.pdf",
+    folder: "HSC Books 2026",
+    description: "HSC Higher Mathematics First Paper, Aksharpatra Edition 2026. Search keywords: Higher Math 1st Paper, Higher Mathematics, HSC Math, Aksharpatra 2026.",
+    embedUrl: "https://www.scribd.com/embeds/1092421352/content?start_page=1&view_mode=scroll&access_key=key-QgL74ASzn9tgmmk4Cd3",
+    sourceUrl: "https://www.scribd.com/document/1092421352/"
+  }
 ];
